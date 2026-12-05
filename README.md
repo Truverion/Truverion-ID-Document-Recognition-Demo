@@ -1,20 +1,30 @@
-# TRUVERION ID Document Recognition Demo
+# Truverion ID Document Recognition SDK
 
-Two independent applications, **Streamlit UI** and **FastAPI REST API**, sharing the same original proprietary OCR SDK functions.
+**Linux developer demo for ID document field extraction.** Submit one or both sides of a supported document and review the OCR and machine-readable zone (MRZ) fields returned by the SDK. Streamlit and FastAPI share the same native OCR adapter.
 
-## Project files
+[⬇️ Download Linux SDK engine](https://drive.google.com/file/d/1b-nq2fNM8jgTIXJpWo_VbobXvZ4VqL9J/view?usp=sharing) · [📚 Developer documentation](https://docs.truverion.tech) · [✉️ SDK and licensing support](mailto:contact@truverion.tech)
 
-- `ui/app.py` — side-by-side front and optional back cards, camera, sample pairs, compact results
-- `api/app.py` — OCR API and Swagger documentation
-- `shared/sdk.py` — shared activation, SDK calls, image cleanup
-- `examples/` — add `1_f.jpg`, `1_b.jpg`, …, `5_f.jpg`, `5_b.jpg`
-- `engine/` — **add your original** `engine/header.py`, `engine/bin/` and any other SDK engine files
-- `dependency/` — **add your original** native `.so` dependencies
-- `license.txt` (optional) — proprietary SDK license (or set `LICENSE_KEY`)
+## Demo options
+
+| Demo | Use it to | Local address |
+| :--- | :--- | :--- |
+| 🖥️ **Streamlit** | Upload or capture document images, inspect the extracted fields, and open the raw JSON. | [localhost:8501](http://localhost:8501) |
+| 🔌 **FastAPI + Postman** | Submit document images and inspect the SDK response as JSON. | [localhost:8000/docs](http://localhost:8000/docs) |
+
+## Quick start
+
+1. On Ubuntu 22.04, [download the SDK engine](https://drive.google.com/file/d/1b-nq2fNM8jgTIXJpWo_VbobXvZ4VqL9J/view?usp=sharing) and extract `engine/` and `dependency/` into the project root.
+2. Run the [installer](#install-on-ubuntu-2204) and configure `LICENSE_KEY` or your authorized local `license.txt`.
+3. From the project root, run the demo you want to use:
+
+   ```bash
+   ./run_all.sh -s  # Streamlit
+   ./run_all.sh -f  # FastAPI
+   ```
 
 ## Install on Ubuntu 22.04
 
-Extract the Truverion SDK's `engine/` and `dependency/` folders into the demo root, then run `./install.sh`. It checks the required files before requesting sudo and runs these system setup commands:
+[Download the ID Document Recognition SDK engine archive](https://drive.google.com/file/d/1b-nq2fNM8jgTIXJpWo_VbobXvZ4VqL9J/view?usp=sharing) and extract its `engine/` and `dependency/` folders into the demo root, then run `./install.sh`. It checks the required files before requesting sudo and runs these system setup commands:
 
 ```bash
 sudo apt-get update -y
@@ -26,24 +36,51 @@ The installer creates `.venv` and installs the Python requirements for both apps
 
 Set your license using the existing `LICENSE_KEY` environment variable or a local `license.txt` file. Never publish license values.
 
-## Run
+## Demo walkthrough
+
+### Streamlit · Select document images
+
+Upload or capture the front of the document. Add the back when available, or load a sample pair from the gallery.
+
+![Streamlit document input with front and optional back previews](assets/streamlit-document-input.webp)
+
+### Streamlit · Review extracted fields
+
+The results show the recognized document type and country along with available OCR and MRZ fields. Expand **Raw JSON and extracted images** to inspect the SDK output.
+
+![Streamlit recognition results with OCR and MRZ fields](assets/streamlit-recognition-results.webp)
+
+### FastAPI · Send a request in Postman
+
+Send `POST http://localhost:8000/api/read_idcard`. In **Body → form-data**, add the front image as an `image` field of type **File**. Add the optional back image as `image2`. The example shows an HTTP 200 response containing structured MRZ fields.
+
+![Postman multipart ID document request and recognition response](assets/fastapi-read-idcard-postman.webp)
+
+## API reference
+
+| Method and route | Input or purpose |
+| :--- | :--- |
+| `POST /api/read_idcard` | Multipart `image` file and optional `image2` file. |
+| `POST /api/read_idcard_base64` | JSON with Base64 `image` and optional `image2`. |
+| `POST /api/read_credit` or `POST /api/read_barcode` | Multipart `image` file. |
+| `POST /api/read_credit_base64` or `POST /api/read_barcode_base64` | JSON with Base64 `image`. |
+| `GET /health` | Read SDK configuration status without initializing the SDK. |
 
 ```bash
-./run_all.sh -s  # Streamlit http://localhost:8501
-./run_all.sh -f  # FastAPI http://localhost:8000/docs
+curl --request POST http://localhost:8000/api/read_idcard \
+  --form 'image=@front.jpg' \
+  --form 'image2=@back.jpg'
 ```
 
-## Test in Postman
+## Project files
 
-`POST http://localhost:8000/api/read_idcard` — form-data: `image` (front file), `image2` (optional back file)
-
-`POST http://localhost:8000/api/read_idcard_base64` — JSON `{ "image": "BASE64_FRONT", "image2": "BASE64_BACK" }`; `image2` optional
-
-`POST http://localhost:8000/api/read_credit` and `POST http://localhost:8000/api/read_barcode` — form-data: `image` file
-
-`POST http://localhost:8000/api/read_credit_base64` and `POST http://localhost:8000/api/read_barcode_base64` — JSON `{ "image": "BASE64" }`
-
-`GET http://localhost:8000/health` — configuration status (does not initialize the SDK)
+- `ui/app.py` — side-by-side front and optional back cards, camera, sample pairs, compact results
+- `api/app.py` — OCR API and Swagger documentation
+- `shared/sdk.py` — shared activation, SDK calls, image cleanup
+- `examples/` — add `1_f.jpg`, `1_b.jpg`, …, `5_f.jpg`, `5_b.jpg`
+- `engine/` — **add your original** `engine/header.py`, `engine/bin/` and any other SDK engine files
+- `dependency/` — **add your original** native `.so` dependencies
+- `license.txt` (optional) — proprietary SDK license (or set `LICENSE_KEY`)
 
 ## Notes
 
@@ -145,3 +182,5 @@ to `LD_LIBRARY_PATH` before starting the app, so the helper launched from
 `/tmp` can resolve them. If your SDK ships symlinks, preserve them when
 extracting the SDK. If the library is missing entirely, obtain the matching
 native runtime from your SDK package.
+
+[Truverion website](https://truverion.tech)
