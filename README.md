@@ -4,6 +4,8 @@
 
 [⬇️ Download Linux SDK engine](https://drive.google.com/file/d/1b-nq2fNM8jgTIXJpWo_VbobXvZ4VqL9J/view?usp=sharing) · [📚 Developer documentation](https://docs.truverion.tech) · [✉️ SDK and licensing support](mailto:contact@truverion.tech)
 
+[Quick start](#quick-start) · [API reference](#api-reference)
+
 ## Demo options
 
 | Demo | Use it to | Local address |
@@ -12,6 +14,13 @@
 | 🔌 **FastAPI + Postman** | Submit document images and inspect the SDK response as JSON. | [localhost:8000/docs](http://localhost:8000/docs) |
 
 ## Quick start
+
+Clone the public demo repository and enter the project directory:
+
+```bash
+git clone https://github.com/Truverion/Truverion-ID-Document-Recognition-Demo.git
+cd Truverion-ID-Document-Recognition-Demo
+```
 
 1. On Ubuntu 22.04, [download the SDK engine](https://drive.google.com/file/d/1b-nq2fNM8jgTIXJpWo_VbobXvZ4VqL9J/view?usp=sharing) and extract `engine/` and `dependency/` into the project root.
 2. Run the [installer](#install-on-ubuntu-2204) and configure `LICENSE_KEY` or your authorized local `license.txt`.
