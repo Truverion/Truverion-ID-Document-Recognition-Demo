@@ -6,9 +6,9 @@ Read supported identity documents and review extracted fields from the front and
 
 ## Download the demo
 
-**[Truverion-ID-Document-Recognition-Demo.zip](https://drive.google.com/file/d/1zXim4300pG8r8TuJmMwOTWv8Az7Sm9o7/view?usp=sharing)**
+**[Request demo access](mailto:contact@truverion.tech?subject=Demo%20access%20request%20%E2%80%94%20Truverion-ID-Document-Recognition-Demo.zip)**
 
-This link opens the runnable project ZIP for Linux. GitHub’s **Code → Download ZIP** downloads the README and its images. If Drive asks for access, [contact Truverion](mailto:contact@truverion.tech) with the ZIP filename.
+Include the Google account email you’ll use to open the ZIP. Once you have access, sign in to that account and download [Truverion-ID-Document-Recognition-Demo.zip](https://drive.google.com/file/d/1zXim4300pG8r8TuJmMwOTWv8Az7Sm9o7/view?usp=sharing), the runnable project for Linux.
 
 Extract the project ZIP and follow the [setup instructions](#setup).
 
