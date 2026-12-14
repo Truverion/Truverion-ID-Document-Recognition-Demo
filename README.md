@@ -71,9 +71,9 @@ Upload or capture the front of an ID and add the back when available. FastAPI pr
 Contact us for SDK access, offline licensing, or Linux integration help.
 
 <p>
-  <img src="https://api.iconify.design/material-symbols/mail-rounded.svg?color=%23526473" width="22" height="22" alt="Email"> : <a href="mailto:contact@truverion.tech">contact@truverion.tech</a><br>
-  <img src="https://api.iconify.design/logos/whatsapp-icon.svg" width="22" height="22" alt="WhatsApp"> : <a href="https://wa.me/17062541372">+1 (706) 254-1372</a><br>
-  <img src="https://api.iconify.design/logos/telegram.svg" width="22" height="22" alt="Telegram"> : <a href="https://t.me/truverion">@truverion</a>
+  <img src="https://api.iconify.design/material-symbols/mail-rounded.svg?color=%23526473" width="16" height="16" alt="Email"> : <a href="mailto:contact@truverion.tech">contact@truverion.tech</a><br>
+  <img src="https://api.iconify.design/logos/whatsapp-icon.svg" width="16" height="16" alt="WhatsApp"> : <a href="https://wa.me/17062541372">+1 (706) 254-1372</a><br>
+  <img src="https://api.iconify.design/logos/telegram.svg" width="16" height="16" alt="Telegram"> : <a href="https://t.me/truverion">@truverion</a>
 </p>
 
 [Demo documentation](https://docs.truverion.tech/id-documents/id-document-recognition-sdk/desktop-and-server/linux/sample-application) · [Support request guide](https://docs.truverion.tech/resources-and-support/contact-and-support)
