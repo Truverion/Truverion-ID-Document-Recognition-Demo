@@ -1,8 +1,12 @@
 <img src="assets/truverion-logo.svg" alt="Truverion" width="240">
 
-# ID Document Recognition for Linux
+# ID Document Recognition SDK for Linux
 
-Read supported identity documents and review extracted fields from the front and optional back.
+Truverion ID Document Recognition SDK for Linux provides identity document OCR, ID card scanning, passport recognition and automated data extraction for digital identity verification and eKYC applications.
+
+Extract structured information from supported identity documents using offline processing, on-premises deployment and Python integration.
+
+[ID Document Recognition SDK](https://truverion.tech/id-document-recognition-sdk/) · [Online Demo](https://truverion.tech/id-document-verification-lab/) · [Developer Documentation](https://docs.truverion.tech/id-documents/id-document-recognition-sdk)
 
 ## Download the demo
 
@@ -15,9 +19,19 @@ Demo downloads are available by request.
 
 ## Features
 
-- Streamlit interface for trying the workflow with sample inputs.
-- FastAPI service with interactive documentation and a health endpoint.
-- Native SDK setup and hardware ID lookup for offline licensing.
+- ID document recognition and OCR
+- National ID card recognition
+- Passport and driver's license OCR
+- Machine-readable zone (MRZ) extraction
+- Barcode reading
+- Front and back document processing
+- Structured identity data extraction
+- Offline document recognition
+- On-premises deployment
+- Python integration
+- Streamlit demonstration interface
+- FastAPI REST endpoints with file and Base64 inputs
+- Hardware-based offline license activation
 
 ## Requirements
 
@@ -66,6 +80,18 @@ Upload or capture the front of an ID and add the back when available. FastAPI pr
 - **Python cannot start after moving the demo.** Move the copied `.venv` aside and run `./install.sh` in the extracted project on the destination machine.
 - **SDK activation fails.** Confirm the license matches the target device and that `license.txt` is beside `run_all.sh`.
 - **Native SDK fails to load.** If the native ID engine fails to load, check that the SDK libraries and `engine/data/` came from the same package. Run `./run_all.sh --check-sdk` for the failing stage.
+
+## Licensing and Evaluation
+
+The Truverion ID Document Recognition SDK is available for evaluation and commercial deployment.
+
+- 30-day free evaluation license
+- Perpetual commercial license
+- One-time payment
+- Unlimited document recognition within licensed deployments
+- No per-document processing fees
+
+[View Pricing and Licensing](https://truverion.tech/pricing/) · [Request a Free Trial](https://truverion.tech/contact-us/)
 
 ## Contact & Support
 
