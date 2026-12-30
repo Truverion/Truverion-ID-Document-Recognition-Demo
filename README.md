@@ -3,13 +3,13 @@
   <img src="assets/truverion-logo.svg" alt="Truverion" width="240">
 </picture>
 
-# ID Document Recognition SDK for Linux
+# ID Document Recognition SDK for Linux with Python OCR
 
-Truverion ID Document Recognition SDK for Linux provides identity document OCR, ID card scanning, passport recognition and automated data extraction for digital identity verification and eKYC applications.
+Extract structured data from supported passports, national ID cards, and driver’s licenses with Truverion’s Linux SDK. The Python demo runs optical character recognition (OCR) offline and reads machine-readable zones (MRZ) and barcodes where available.
 
-Extract structured information from supported identity documents using offline processing, on-premises deployment and Python integration.
+Try a front image and optional back image in Streamlit. Use FastAPI to submit files or Base64 data and review the JSON response.
 
-[ID Document Recognition SDK](https://truverion.tech/id-document-recognition-sdk/) · [Online Demo](https://truverion.tech/id-document-verification-lab/) · [Developer Documentation](https://docs.truverion.tech/id-documents/id-document-recognition-sdk)
+[ID Document Recognition SDK](https://truverion.tech/id-document-recognition-sdk/) · [Try Document OCR](https://truverion.tech/id-document-verification-lab/) · [Linux OCR API](https://docs.truverion.tech/id-documents/id-document-recognition-sdk/desktop-and-server/linux/api-reference)
 
 ## Download the demo
 
@@ -106,6 +106,10 @@ identity verification workflows.
 - [Linux Demo and Integration Guide](https://github.com/Truverion/Truverion-ID-Document-Liveness-Detection-Demo)
 - [Developer Documentation](https://docs.truverion.tech/id-documents/id-document-liveness-detection-sdk)
 - [Can a Genuine ID Fail a Document Liveness Check?](https://truverion.tech/blogs/genuine-id-fail-document-liveness-check/)
+
+## Which document images should I submit?
+
+Send the front as `image`. Include `image2` when the reverse side contains fields you need. For mobile capture examples, see the [Android ID scanner](https://github.com/Truverion/Truverion-ID-Recognition-Android) and [iOS ID scanner](https://github.com/Truverion/Truverion-ID-Scan-iOS).
 
 ## Licensing and Evaluation
 
