@@ -81,6 +81,27 @@ Upload or capture the front of an ID and add the back when available. FastAPI pr
 - **SDK activation fails.** Confirm the license matches the target device and that `license.txt` is beside `run_all.sh`.
 - **Native SDK fails to load.** If the native ID engine fails to load, check that the SDK libraries and `engine/data/` came from the same package. Run `./run_all.sh --check-sdk` for the failing stage.
 
+## ID Document Liveness Detection
+
+Optical character recognition (OCR) extracts information from
+identity documents. Document liveness detection provides an
+additional layer of protection by assessing how a document
+is presented during capture.
+
+Truverion's ID Document Liveness Detection SDK helps identify
+potential presentation attacks involving printed copies and
+documents displayed on electronic screens.
+
+Both SDKs can be integrated into offline and on-premises
+identity verification workflows.
+
+### Related Resources
+
+- [ID Document Liveness Detection SDK](https://truverion.tech/id-document-liveness-detection-sdk/)
+- [Linux Demo and Integration Guide](https://github.com/Truverion/Truverion-ID-Document-Liveness-Detection-Demo)
+- [Developer Documentation](https://docs.truverion.tech/id-documents/id-document-liveness-detection-sdk)
+- [Can a Genuine ID Fail a Document Liveness Check?](https://truverion.tech/blogs/genuine-id-fail-document-liveness-check/)
+
 ## Licensing and Evaluation
 
 The Truverion ID Document Recognition SDK is available for evaluation and commercial deployment.
