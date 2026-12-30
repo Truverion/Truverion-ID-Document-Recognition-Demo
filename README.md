@@ -33,6 +33,56 @@ Demo downloads are available by request.
 - FastAPI REST endpoints with file and Base64 inputs
 - Hardware-based offline license activation
 
+## How ID Document Liveness Detection Works
+
+Document liveness detection assesses whether an identity
+document is physically present during capture. It helps
+identify potential presentation attacks during remote
+identity verification and digital onboarding.
+
+### Document Presentation Attack Detection
+
+The SDK evaluates document images for indicators of:
+
+- Screen replay attacks
+- Printed document copies
+- Digital document reproductions
+
+### Document Recognition vs. Document Liveness Detection
+
+| Capability | Document Recognition | Document Liveness Detection |
+|---|---|---|
+| Primary purpose | Extract identity data | Assess document presentation |
+| Technology | OCR and computer vision | AI-based anti-spoofing |
+| Output | Structured document data | Liveness assessment |
+| Screen replay detection | Outside its primary scope | Supported |
+| Printed copy detection | Outside its primary scope | Supported |
+| Offline deployment | Supported | Supported |
+
+### Recommended Identity Verification Workflow
+
+1. Capture an identity document.
+2. Assess document liveness.
+3. Extract document information using OCR.
+4. Capture a selfie and assess facial liveness.
+5. Compare the selfie with the document portrait.
+6. Apply the application's verification policy.
+
+A successful document liveness check alone does not
+establish document authenticity.
+
+### Related SDKs
+
+- [ID Document Recognition SDK](https://truverion.tech/id-document-recognition-sdk/)
+- [Face Recognition SDK](https://truverion.tech/face-recognition-sdk/)
+- [Face Liveness Detection SDK](https://truverion.tech/face-liveness-detection-sdk/)
+
+### Technical Resources
+
+- [Document Liveness Detection SDK](https://truverion.tech/id-document-liveness-detection-sdk/)
+- [Developer Documentation](https://docs.truverion.tech/id-documents/id-document-liveness-detection-sdk)
+- [Can a Genuine ID Fail a Document Liveness Check?](https://truverion.tech/blogs/genuine-id-fail-document-liveness-check/)
+
 ## Requirements
 
 - Ubuntu 22.04, sudo access for installation, and network access for system and Python packages.
